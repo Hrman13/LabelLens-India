@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LabelLens India is an educational packaged-food label decoder MVP.">
+  <title>LabelLens India | Packaged Food Label Decoder</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="home">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="LabelLens India home">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+        <span>
+          <strong>LabelLens</strong>
+          <small>India</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#analyze">Analyze Label</a>
+        <a href="#compare">Compare Products</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <button class="btn btn-small btn-accent js-try-demo" type="button">Try Demo</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section">
+      <div class="hero-content">
+        <p class="eyebrow">Packaged-food label decoder</p>
+        <h1>Decode Your Food Label Before You Eat</h1>
+        <p class="hero-subtitle">Upload a nutrition label, understand hidden ingredients, calculate the real nutrition of the complete packet and compare products in seconds.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#analyze">
+            <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
+            Analyze a Label
+          </a>
+          <button class="btn btn-secondary js-try-demo" type="button">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            Try Demo Product
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Sample label analysis preview">
+        <div class="mini-label">
+          <div>
+            <span class="mini-label-title">Sample Label Scan</span>
+            <strong>Choco Crunch Cereal</strong>
+          </div>
+          <span class="status-pill">Prototype</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card warning">
+            <span>Sugar</span>
+            <strong>13g</strong>
+            <small>Higher per serving</small>
+          </div>
+          <div class="metric-card calm">
+            <span>Sodium</span>
+            <strong>180mg</strong>
+            <small>Lower per serving</small>
+          </div>
+          <div class="metric-card positive">
+            <span>Protein</span>
+            <strong>4g</strong>
+            <small>Review quantity</small>
+          </div>
+          <div class="metric-card alert">
+            <span>Allergens</span>
+            <strong>Milk</strong>
+            <small>Confirm on packet</small>
+          </div>
+        </div>
+        <div class="packet-note">
+          <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+          <p><strong>Whole packet check:</strong> 4 servings means 52g total sugar if the full packet is eaten.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section problem-section">
+      <div class="section-heading">
+        <p class="eyebrow">Problem and solution</p>
+        <h2>Food labels should be easier to understand</h2>
+        <p>LabelLens India turns dense nutrition panels and ingredient lists into clear, educational summaries.</p>
+      </div>
+
+      <div class="two-column">
+        <article class="content-card">
+          <div class="card-icon soft-orange" aria-hidden="true"><i class="fa-solid fa-circle-question"></i></div>
+          <h3>The problem</h3>
+          <ul class="clean-list">
+            <li>Nutrition labels can be confusing.</li>
+            <li>Values are often shown per serving instead of for the whole packet.</li>
+            <li>Ingredient names may be difficult to understand.</li>
+            <li>Allergens can be hidden inside long ingredient lists.</li>
+          </ul>
+        </article>
+
+        <article class="content-card">
+          <div class="card-icon soft-green" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></div>
+          <h3>How LabelLens helps</h3>
+          <ul class="clean-list">
+            <li>Calculates per-serving and full-packet nutrition totals.</li>
+            <li>Highlights prototype sugar, sodium, fat, protein and fibre indicators.</li>
+            <li>Explains difficult ingredients in simple language.</li>
+            <li>Flags possible allergen keywords and preference conflicts.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section analyze-section" id="analyze">
+      <div class="section-heading">
+        <p class="eyebrow">Analyze label</p>
+        <h2>Upload, enter details and understand the label</h2>
+        <p>This MVP is partially functional: image preview works, while OCR is clearly marked as a future phase.</p>
+      </div>
+
+      <div class="analysis-layout">
+        <form class="analysis-form content-card" id="productForm" novalidate>
+          <div class="form-section">
+            <div class="form-section-heading">
+              <h3>1. Label image preview</h3>
+              <p>Upload a JPG, JPEG or PNG photo of the nutrition label.</p>
+            </div>
+
+            <div class="upload-box" id="uploadBox">
+              <input id="labelImageInput" name="labelImageInput" type="file" accept="image/png, image/jpeg">
+              <label for="labelImageInput" class="upload-label">
+                <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                <span>Choose label photo</span>
+                <small>JPG, JPEG or PNG</small>
+              </label>
+              <div class="file-meta">
+                <span id="selectedFileName">No image selected</span>
+                <button class="text-button" id="removeImageButton" type="button" hidden>Remove image</button>
+              </div>
+            </div>
+
+            <div class="image-preview-wrap" id="imagePreviewWrap" hidden>
+              <img id="labelImagePreview" alt="Uploaded nutrition label preview">
+            </div>
+
+            <p class="prototype-note">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              Prototype Mode: Image preview is available. Automatic OCR extraction will be added in the next phase.
+            </p>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-heading">
+              <h3>2. Product information</h3>
+              <p>Enter values exactly as shown on the label whenever possible.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="productName">Product name</label>
+                <input id="productName" name="productName" type="text" autocomplete="off" placeholder="Example: Choco Crunch Cereal">
+              </div>
+              <div class="field">
+                <label for="brandName">Brand name</label>
+                <input id="brandName" name="brandName" type="text" autocomplete="off" placeholder="Example: Sunrise Foods">
+              </div>
+              <div class="field">
+                <label for="servingSize">Serving size in grams</label>
+                <input id="servingSize" name="servingSize" type="number" min="0" step="0.1" inputmode="decimal" placeholder="30">
+              </div>
+              <div class="field">
+                <label for="servingsPerPacket">Number of servings in the packet</label>
+                <input id="servingsPerPacket" name="servingsPerPacket" type="number" min="0" step="0.1" inputmode="decimal" placeholder="4">
+              </div>
+              <div class="field">
+                <label for="calories">Calories per serving</label>
+                <input id="calories" name="calories" type="number" min="0" step="0.1" inputmode="decimal" placeholder="120">
+              </div>
+              <div class="field">
+                <label for="sugar">Sugar per serving in grams</label>
+                <input id="sugar" name="sugar" type="number" min="0" step="0.1" inputmode="decimal" placeholder="8">
+              </div>
+              <div class="field">
+                <label for="sodium">Sodium per serving in milligrams</label>
+                <input id="sodium" name="sodium" type="number" min="0" step="0.1" inputmode="decimal" placeholder="240">
+              </div>
+              <div class="field">
+                <label for="saturatedFat">Saturated fat per serving in grams</label>
+                <input id="saturatedFat" name="saturatedFat" type="number" min="0" step="0.1" inputmode="decimal" placeholder="2">
+              </div>
+              <div class="field">
+                <label for="protein">Protein per serving in grams</label>
+                <input id="protein" name="protein" type="number" min="0" step="0.1" inputmode="decimal" placeholder="5">
+              </div>
+              <div class="field">
+                <label for="fibre">Fibre per serving in grams</label>
+                <input id="fibre" name="fibre" type="number" min="0" step="0.1" inputmode="decimal" placeholder="3">
+              </div>
+            </div>
+
+            <div class="field full-width">
+              <label for="ingredientList">Ingredient list</label>
+              <textarea id="ingredientList" name="ingredientList" rows="6" placeholder="Paste ingredients from the packet, for example: whole grain wheat, sugar, milk solids, cocoa powder..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-heading">
+              <h3>3. Dietary preferences</h3>
+              <p>These are used only to flag possible conflicts in this prototype.</p>
+            </div>
+
+            <div class="checkbox-grid" aria-label="Dietary preference checkboxes">
+              <label><input id="avoidMilk" type="checkbox"> Avoid milk</label>
+              <label><input id="avoidPeanuts" type="checkbox"> Avoid peanuts</label>
+              <label><input id="avoidTreeNuts" type="checkbox"> Avoid tree nuts</label>
+              <label><input id="avoidSoy" type="checkbox"> Avoid soy</label>
+              <label><input id="avoidGluten" type="checkbox"> Avoid gluten</label>
+              <label><input id="vegetarianPreference" type="checkbox"> Vegetarian preference</label>
+              <label><input id="veganPreference" type="checkbox"> Vegan preference</label>
+            </div>
+          </div>
+
+          <div class="form-messages" id="formMessages" role="status" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+              Analyze Product
+            </button>
+            <button class="btn btn-ghost" id="clearFormButton" type="button">Clear Form</button>
+            <button class="btn btn-secondary" id="loadDemoButton" type="button">Load Demo Product</button>
+          </div>
+
+          <div class="demo-shortcuts" id="demoProductButtons" aria-label="Demo products"></div>
+        </form>
+
+        <aside class="analysis-helper">
+          <div class="content-card sticky-card">
+            <h3>What this MVP does</h3>
+            <p>LabelLens uses transparent rules and keyword matching so every result is understandable for a presentation.</p>
+            <ul class="clean-list">
+              <li>No fake AI responses.</li>
+              <li>No pretend OCR extraction.</li>
+              <li>No backend, database or paid APIs.</li>
+              <li>Results save locally on this device.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section results-section" id="resultsSection" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Analysis dashboard</p>
+        <h2>Your label analysis</h2>
+        <p id="restoreNotice" class="restore-notice" hidden>Latest saved analysis restored from this browser.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="content-card summary-card">
+          <h3>Product summary</h3>
+          <dl class="summary-list">
+            <div>
+              <dt>Product</dt>
+              <dd id="resultProductName">-</dd>
+            </div>
+            <div>
+              <dt>Brand</dt>
+              <dd id="resultBrand">-</dd>
+            </div>
+            <div>
+              <dt>Serving size</dt>
+              <dd id="resultServingSize">-</dd>
+            </div>
+            <div>
+              <dt>Servings per packet</dt>
+              <dd id="resultServings">-</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="content-card score-card">
+          <div class="score-topline">
+            <div>
+              <h3>LabelLens Overview Score</h3>
+              <p>Educational prototype score out of 100.</p>
+            </div>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="score-meter" aria-hidden="true">
+            <span id="scoreMeterBar"></span>
+          </div>
+          <p class="score-category" id="scoreCategory">-</p>
+          <div class="score-logic">
+            <strong>Visible score logic</strong>
+            <p>Starts at 100. High sugar -20, moderate sugar -10, high sodium -20, moderate sodium -10, high saturated fat -15, good protein +5, good fibre +5. Final score is kept between 0 and 100.</p>
+          </div>
+          <ul class="reason-list" id="scoreReasons"></ul>
+          <p class="disclaimer-text">This score is only an educational prototype and should not replace professional nutritional advice.</p>
+        </article>
+      </div>
+
+      <div class="content-card">
+        <div class="result-block-heading">
+          <h3>Per-serving nutrition</h3>
+          <p>Values entered from the label.</p>
+        </div>
+        <div class="nutrition-card-grid" id="perServingCards"></div>
+      </div>
+
+      <div class="content-card">
+        <div class="result-block-heading">
+          <h3>Full-packet calculation</h3>
+          <p>The label shows values per serving. Consuming the whole packet means consuming all servings.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Full packet value equals per serving value multiplied by number of servings.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nutrient</th>
+                <th scope="col">Per serving</th>
+                <th scope="col">Servings</th>
+                <th scope="col">Full packet total</th>
+              </tr>
+            </thead>
+            <tbody id="fullPacketRows"></tbody>
+          </table>
+        </div>
+        <p class="calculation-example" id="sugarExample"></p>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="content-card">
+          <div class="result-block-heading">
+            <h3>Nutrition observations</h3>
+            <p>Prototype educational indicators, not medical advice.</p>
+          </div>
+          <ul class="observation-list" id="observationList"></ul>
+        </article>
+
+        <article class="content-card">
+          <div class="result-block-heading">
+            <h3>Allergen alert</h3>
+            <p>Possible allergen detected. Always confirm using the original packaging.</p>
+          </div>
+          <div id="allergenResults" class="stacked-results"></div>
+        </article>
+      </div>
+
+      <article class="content-card">
+        <div class="result-block-heading">
+          <h3>Ingredient decoder</h3>
+          <p>Keyword-based explanations from the current prototype dictionary.</p>
+        </div>
+        <div id="ingredientResults" class="ingredient-results"></div>
+      </article>
+    </section>
+
+    <section class="section compare-section" id="compare">
+      <div class="section-heading">
+        <p class="eyebrow">Compare products</p>
+        <h2>Compare two demo packaged-food products</h2>
+        <p>Side-by-side comparison helps explain tradeoffs without declaring one product universally healthier.</p>
+      </div>
+
+      <div class="content-card comparison-card">
+        <div class="compare-controls">
+          <div class="field">
+            <label for="compareA">Product A</label>
+            <select id="compareA"></select>
+          </div>
+          <div class="field">
+            <label for="compareB">Product B</label>
+            <select id="compareB"></select>
+          </div>
+          <button class="btn btn-primary" id="compareButton" type="button">
+            <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            Compare
+          </button>
+        </div>
+
+        <div class="form-messages compact" id="comparisonMessages" role="status" aria-live="polite"></div>
+
+        <div class="comparison-highlights" id="comparisonHighlights"></div>
+
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <caption>Comparison of selected demo products.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col" id="comparisonProductA">Product A</th>
+                <th scope="col" id="comparisonProductB">Product B</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonTableBody"></tbody>
+          </table>
+        </div>
+
+        <p class="comparison-note">Better choice depends on the user's dietary needs, serving size and consumption quantity.</p>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how-it-works">
+      <div class="section-heading">
+        <p class="eyebrow">How it works</p>
+        <h2>Four simple steps</h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span>1</span>
+          <h3>Upload or enter label details</h3>
+          <p>Preview the package photo and manually enter nutrition facts for this MVP.</p>
+        </article>
+        <article class="step-card">
+          <span>2</span>
+          <h3>Calculate serving and packet values</h3>
+          <p>See how per-serving values change when the complete packet is consumed.</p>
+        </article>
+        <article class="step-card">
+          <span>3</span>
+          <h3>Decode ingredients and allergens</h3>
+          <p>Understand common ingredients and spot possible allergen keywords.</p>
+        </article>
+        <article class="step-card">
+          <span>4</span>
+          <h3>Compare products</h3>
+          <p>Review two demo products side by side and understand the result.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section future-section">
+      <div class="section-heading">
+        <p class="eyebrow">Future scope</p>
+        <h2>Planned next phases</h2>
+        <p>These are future features and are not currently implemented in this MVP.</p>
+      </div>
+
+      <div class="feature-list">
+        <span>OCR-based automatic label extraction</span>
+        <span>Barcode scanning</span>
+        <span>Indian packaged-food database</span>
+        <span>Hindi and Punjabi explanations</span>
+        <span>User accounts and scan history</span>
+        <span>Personalized dietary preferences</span>
+        <span>Packet-label and online-database verification</span>
+        <span>Mobile application</span>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="two-column">
+        <article class="content-card about-card">
+          <p class="eyebrow">About</p>
+          <h2>LabelLens India</h2>
+          <p>LabelLens India is an educational prototype designed to make packaged-food labels easier to understand.</p>
+          <p>The first phase focuses on transparent calculations, ingredient explanations and preference-aware allergen alerts using simple browser-based JavaScript.</p>
+        </article>
+
+        <article class="content-card disclaimer-card">
+          <h3>Important disclaimer</h3>
+          <ul class="clean-list">
+            <li>This project is not medical advice.</li>
+            <li>It is not a legal food-safety certification tool.</li>
+            <li>Users should verify information using the original package.</li>
+            <li>People with allergies or health conditions should consult qualified professionals.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+          <span>
+            <strong>LabelLens</strong>
+            <small>India</small>
+          </span>
+        </a>
+        <p>Built to make food labels easier to understand.</p>
+      </div>
+      <div>
+        <h3>Student project</h3>
+        <p>A first-phase MVP for a college project presentation.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <a href="#analyze">Analyze Label</a>
+        <a href="#compare">Compare Products</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+      <div>
+        <h3>Privacy note</h3>
+        <p>Analysis data is stored only in this browser using localStorage. No backend is used.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
